@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../layouts/Card.astro';
+import { groups } from '../data/site';
+---
+<Base title="Projects" description="Projects by Dan Chiarlone: Hyperlight, a book, Smash Bros. tournament tools, and a few apps.">
+  <h1>Projects</h1>
+  {groups.map((g) => (
+    <section>
+      <h2>{g.title}</h2>
+      {g.note && <p class="sub">{g.note}</p>}
+      <ul class="cards">{g.projects.map((p) => <Card project={p} />)}</ul>
+    </section>
+  ))}
+  <p class="more" style="margin-top:2.5rem">Older experiments are on <a href="https://github.com/danbugs?tab=repositories">GitHub</a>.</p>
+</Base>

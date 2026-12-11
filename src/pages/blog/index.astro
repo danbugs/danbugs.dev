@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { elsewhere } from '../../data/site';
+import { day } from '../../data/dates';
+
+const posts = (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Blog" description="Posts by Dan Chiarlone.">
+  <h1>Blog</h1>
+  {posts.length === 0 && <p class="sub">Nothing posted here yet. What I have written elsewhere is below.</p>}
+  {posts.length > 0 && (
+    <ul class="rows">
+      {posts.map((p) => (
+        <li>
+          <span><a href={`/blog/${p.id}/`}>{p.data.title}</a>{p.data.draft && <span class="meta"> (draft)</span>}<p>{p.data.summary}</p></span>
+          <span class="meta">{day(p.data.date)}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+  <h2>Elsewhere</h2>
+  <ul class="rows">
+    {elsewhere.map((e) => (
+      <li><span><a href={e.href}>{e.title}</a><p>{e.where}</p></span><span class="meta">{day(new Date(e.date))}</span></li>
+    ))}
+  </ul>
+</Base>

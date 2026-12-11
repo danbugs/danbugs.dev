@@ -1,0 +1,37 @@
+---
+import '../styles/site.css';
+import { links } from '../data/site';
+
+interface Props { title?: string; description?: string; listed?: boolean }
+const { title, description = 'Dan Chiarlone. I work on Hyperlight at Microsoft, and wrote Server-side WebAssembly.' , listed = true } = Astro.props;
+const here = Astro.url.pathname;
+const nav = [
+  { text: 'Projects', href: '/projects/' },
+  { text: 'Blog', href: '/blog/' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · danbugs` : 'Dan Chiarlone · danbugs'}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="danbugs" href="/rss.xml" />
+    {listed ? <link rel="canonical" href={new URL(here, Astro.site)} /> : <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <header class="top">
+      <a class="mark" href="/">dan<b>bugs</b></a>
+      <nav>
+        {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : here.startsWith(n.href) ? 'true' : undefined}>{n.text}</a>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="bottom">
+      <span>© {new Date().getFullYear()} Dan Chiarlone</span>
+      <span class="dots">{links.map((l) => <a href={l.href}>{l.text}</a>)}</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  // Serves danbugs.dev. Published by the deploy job in .github/workflows/checks.yml on every push to main.
+  "name": "danbugs-dev",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "danbugs.dev", "custom_domain": true },
+    { "pattern": "www.danbugs.dev", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Static files only: no Worker code, so nothing runs per request.
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

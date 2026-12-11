@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../layouts/Card.astro';
+import { groups, featured, talks, elsewhere } from '../data/site';
+import { day } from '../data/dates';
+
+const posts = (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+// His own posts and what he wrote elsewhere, as one list, newest first.
+const writing = [
+  ...posts.map((p) => ({ title: p.data.title, href: `/blog/${p.id}/`, where: '', date: p.data.date })),
+  ...elsewhere.map((e) => ({ title: e.title, href: e.href, where: e.where, date: new Date(e.date) })),
+].sort((a, b) => +b.date - +a.date).slice(0, 5);
+const all = groups.flatMap((g) => g.projects);
+const picks = featured.map((n) => all.find((p) => p.name === n)!);
+---
+<Base>
+  <h1>Hi, I’m Dan.</h1>
+  <p>
+    I work on <a href="https://github.com/hyperlight-dev/hyperlight">Hyperlight</a> at Microsoft.
+    Before that I worked on SpiderLightning, which became several <a href="https://github.com/WebAssembly/WASI/blob/main/docs/Proposals.md">WASI proposals</a>.
+  </p>
+  <p>
+    I love helping people learn. I wrote a book, <a href="https://www.manning.com/books/server-side-webassembly">Server-side WebAssembly</a>,
+    made an <a href="https://www.udacity.com/course/intro-to-rust--cd13678">Intro to Rust</a> course with Udacity,
+    and have a <a href="https://www.youtube.com/c/danlogs">YouTube channel</a>.
+  </p>
+  <p>
+    In my free time I help run a <a href="https://microspacing.com">weekly Smash Bros. tournament</a> in Vancouver, and build small apps for myself.
+  </p>
+
+  <h2>Projects</h2>
+  <ul class="cards">{picks.map((p) => <Card project={p} />)}</ul>
+  <p class="more"><a href="/projects/">All projects →</a></p>
+
+  <h2>Writing</h2>
+  <ul class="rows">
+    {writing.map((w) => (
+      <li><span><a href={w.href}>{w.title}</a>{w.where && <p>{w.where}</p>}</span><span class="meta">{day(w.date)}</span></li>
+    ))}
+  </ul>
+  <p class="more"><a href="/blog/">The blog →</a></p>
+
+  <h2>Talks</h2>
+  <ul class="talks">
+    {talks.map((t) => (
+      <li>
+        <a href={t.href}>
+          <img src={`/img/talks/${t.href.split('/').pop()}.jpg`} alt="" width="320" height="180" loading="lazy" />
+          <span>{t.title}</span>
+        </a>
+        {t.where && <span class="meta">{t.where}</span>}
+      </li>
+    ))}
+  </ul>
+</Base>
