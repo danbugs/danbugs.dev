@@ -95,6 +95,7 @@ export const groups: Group[] = [
         blurb: 'A running plan that decides how hard each 5K or 10K session is and calls out the exact treadmill speed.',
         status: 'soon', tags: ['invite only for now'],
         href: 'https://runningoat.app', linkText: 'runningoat.app',
+        image: { src: '/img/runningoat.png', alt: 'The app during a run: the word Fast and the speed 7.2 mph in large type on an orange screen', width: 330, height: 717 },
       },
       {
         name: 'Abaporu',
